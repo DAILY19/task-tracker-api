@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 from datetime import datetime
 from app.models import PriorityEnum, StatusEnum
@@ -8,7 +8,7 @@ from app.models import PriorityEnum, StatusEnum
 
 class UserCreate(BaseModel):
     email: EmailStr
-    username: str
+    username: str = Field(..., min_length=1, pattern=r"\S")
     password: str
 
 
@@ -27,21 +27,21 @@ class Token(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    username: str
+    username: str = Field(..., min_length=1, pattern=r"\S")
     password: str
 
 
 # ─── Tasks ───────────────────────────────────────────────────────────────────
 
 class TaskCreate(BaseModel):
-    title: str
+    title: str = Field(..., min_length=1, pattern=r"\S")
     description: Optional[str] = ""
     priority: Optional[PriorityEnum] = PriorityEnum.medium
     due_date: Optional[str] = None
 
 
 class TaskUpdate(BaseModel):
-    title: Optional[str] = None
+    title: Optional[str] = Field(default=None, min_length=1, pattern=r"\S")
     description: Optional[str] = None
     priority: Optional[PriorityEnum] = None
     status: Optional[StatusEnum] = None
